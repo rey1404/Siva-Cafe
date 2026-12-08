@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu &amp; Price List | Chef Siva's Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark cafe-navbar">
+            <div class="container">
+                <a class="navbar-brand cafe-brand" href="index.html">
+                    <span class="cafe-brand-chef">Chef</span> SIVA'S CAFE
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="menu.html">Menu &amp; Prices</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact &amp; Enquiry</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="page-banner">
+            <div class="container">
+                <h1>Our Menu &amp; Price List</h1>
+                <p>All prices in Indian Rupees (&#8377;) &bull; Freshly prepared Vegetarian, Non-Vegetarian, Juices, Shakes &amp; Desserts</p>
+            </div>
+        </section>
+
+        <!-- Featured Menu Photos (Matched to Menu Items) -->
+        <section class="section-padding bg-white border-bottom">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Signature Dishes</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="dish-card">
+                            <img src="images/veg-club-sandwich.jpg" alt="Veg Club Sandwich" class="dish-img">
+                            <div class="p-3">
+                                <span class="veg-tag">Veg - Sandwich</span>
+                                <h3 class="h6 mb-1">Veg Club Sandwich</h3>
+                                <span class="dish-price-badge">&#8377;90</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="dish-card">
+                            <img src="images/pepper-paneer-pizza.jpg" alt="Pepper Paneer Pizza" class="dish-img">
+                            <div class="p-3">
+                                <span class="veg-tag">Veg - Pizza</span>
+                                <h3 class="h6 mb-1">Pepper Paneer</h3>
+                                <span class="dish-price-badge">&#8377;120</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="dish-card">
+                            <img src="images/veg-maggie.jpg" alt="Veg Maggie" class="dish-img">
+                            <div class="p-3">
+                                <span class="veg-tag">Veg - Maggie</span>
+                                <h3 class="h6 mb-1">Veg Maggie</h3>
+                                <span class="dish-price-badge">&#8377;40</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="dish-card">
+                            <img src="images/orange-juice.jpg" alt="Fresh Orange Juice" class="dish-img">
+                            <div class="p-3">
+                                <span class="veg-tag">Juices</span>
+                                <h3 class="h6 mb-1">Orange</h3>
+                                <span class="dish-price-badge">&#8377;80</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Filter & Full Price List -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Complete Price List</h2>
+                    <div class="section-divider"></div>
+                    <p class="text-muted">Filter by category or search for your favourite dish</p>
+                </div>
+
+                <!-- Category Filter Buttons (JavaScript Module 7) -->
+                <div class="filter-bar">
+                    <button type="button" class="filter-btn active-filter" data-category="all">All Items</button>
+                    <button type="button" class="filter-btn" data-category="veg">Vegetarian</button>
+                    <button type="button" class="filter-btn" data-category="nonveg">Non-Vegetarian</button>
+                    <button type="button" class="filter-btn" data-category="beverages">Beverages &amp; Desserts</button>
+                </div>
+
+                <!-- Live Search Input -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-6">
+                        <label for="menuSearchInput" class="form-label visually-hidden">Search Menu Items</label>
+                        <input type="text" id="menuSearchInput" class="form-control" placeholder="Search dishes (e.g., Paneer, Chicken, Pizza, Juice, Maggie)...">
+                    </div>
+                </div>
+
+                <!-- No Results Message -->
+                <div id="noResultsMessage" class="alert alert-warning text-center hidden-item" role="alert">
+                    No matching dishes found. Try a different search word or click "All Items".
+                </div>
+
+                <!-- Menu Tables Grid -->
+                <div class="row g-4">
+
+                    <!-- ==================== VEGETARIAN ==================== -->
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Vegetarian - Soup</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Sweet Corn Veg Soup</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Hot &amp; Sour Soup</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Clear Soup</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Manchow Soup</td><td class="price-col">&#8377;50</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Appetizer</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">French Fries</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Spring Roll</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Cutlet</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Smiley</td><td class="price-col">&#8377;60</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Gobi 65</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Gobi Manchurian</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fried Corn</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chilli Paneer</td><td class="price-col">&#8377;100</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Noodles</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Noodles</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Hakka Noodles</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Schezwan Noodles</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Noodles</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Corn &amp; Mushroom Noodles</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Singapore Noodles</td><td class="price-col">&#8377;100</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Rice</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Rice</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Rice</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Schezwan Rice</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Triple Fried Rice</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Corn &amp; Mushroom Rice</td><td class="price-col">&#8377;100</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Sandwich</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Grilled Sandwich</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Corn &amp; Capsicum Sandwich</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Cheese Chilli Toast</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Sandwich</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Tikka Sandwich</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name"><strong>Veg Club Sandwich</strong></td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Add Extra Cheese</td><td class="price-col">&#8377;20</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Burger</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Burger</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Burger</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fried Mushroom Burger</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Add Extra Cheese</td><td class="price-col">&#8377;20</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Pizza</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Gold 'N Corn</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Margarita</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Paradise</td><td class="price-col">&#8377;110</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Peri Peri</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name"><strong>Pepper Paneer</strong></td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Onion Rings &amp; Corn</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Mushroom Peri Peri</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Creamy Mushroom</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Add Extra Cheese</td><td class="price-col">&#8377;20</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Momos, Rolls &amp; Veg Maggie</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Momos</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Momos</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Veg Roll</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Roll</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Mushroom Roll</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name"><strong>Veg Maggie</strong></td><td class="price-col">&#8377;40</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Cheese Maggie</td><td class="price-col">&#8377;60</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Paneer Maggie</td><td class="price-col">&#8377;60</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="veg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header veg-header">Veg - Pasta</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Veg Pasta</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Margarita Pasta</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Masala Mafia Pasta</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Loaded Corn Pasta</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Roasted Vegetables Pasta</td><td class="price-col">&#8377;120</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ==================== NON-VEGETARIAN ==================== -->
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg Soup</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Sweet Corn Chicken Soup</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Hot &amp; Sour Chicken Soup</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Manchow Soup</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Clear Soup</td><td class="price-col">&#8377;80</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg Appetizer</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Chilli Chicken</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Manchurian</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken 65</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Lollipop</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Ginger Honey Chicken</td><td class="price-col">&#8377;100</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg - Noodles &amp; Rice</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Egg Noodles</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Noodles</td><td class="price-col">&#8377;110</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Schezwan Noodles</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Hakka Noodles</td><td class="price-col">&#8377;110</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Rice</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Schezwan Rice</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Triple Fried Rice</td><td class="price-col">&#8377;120</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg - Sandwich</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Bread Omelette</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Egg Sandwich (Grilled / Regular)</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Sandwich</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Butter Chicken Sandwich</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Tikka Sandwich</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fried Chicken Sandwich</td><td class="price-col">&#8377;110</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Non-Veg Club Sandwich</td><td class="price-col">&#8377;120</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg - Burger &amp; Maggie</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Chicken Burger</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Spicy Chicken Burger</td><td class="price-col">&#8377;110</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fried Chicken Burger</td><td class="price-col">&#8377;120</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Egg Maggie</td><td class="price-col">&#8377;60</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Maggie</td><td class="price-col">&#8377;70</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg - Pizza</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Chicken Peri Peri</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Pepper Chicken</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Tikka</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Roasted Chicken</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken 65 Pizza</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Creamy Chicken</td><td class="price-col">&#8377;150</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Non-Veg - Pasta</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Roasted Chicken Alfredo</td><td class="price-col">&#8377;140</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Cilantro</td><td class="price-col">&#8377;140</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Red Sauce Chicken</td><td class="price-col">&#8377;140</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Masala Mafia Chicken</td><td class="price-col">&#8377;140</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="nonveg">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header">Fried Item Special</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Chicken Nuggets</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fried Chicken</td><td class="price-col">&#8377;140</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Buffalo Fried Wings</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chicken Strips</td><td class="price-col">&#8377;150</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Buffalo Style Chicken Strips</td><td class="price-col">&#8377;170</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ==================== BEVERAGES & DESSERTS ==================== -->
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="beverages">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header beverage-header">Fresh Juices</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Lemon</td><td class="price-col">&#8377;30</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Water Melon</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Musk Melon</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Ice Tea</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Sweet Lime</td><td class="price-col">&#8377;50</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Apple</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name"><strong>Orange</strong></td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Pomegranate</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Avocado</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Falooda</td><td class="price-col">&#8377;100</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="beverages">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header beverage-header">Mojito's &amp; Milk Shakes</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Blue Curacao Mojito</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Green Apple Mojito</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Grenadine Mojito</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Lime Cucumber Mojito</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Vanilla Shake</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Chocolate Shake</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Strawberry Shake</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Cold Coffee</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Butter Scotch Shake</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Pista Shake</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Fig Shake</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Oreo Shake</td><td class="price-col">&#8377;90</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 menu-block" data-category="beverages">
+                        <div class="menu-category-card">
+                            <div class="menu-category-header beverage-header">Dessert</div>
+                            <table class="menu-table">
+                                <tr class="menu-item-row"><td class="item-name">Brownie</td><td class="price-col">&#8377;70</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Lava Cake</td><td class="price-col">&#8377;60</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Brownie with Ice Cream</td><td class="price-col">&#8377;100</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Gulab Jamun with Ice Cream</td><td class="price-col">&#8377;90</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Cheese Cake</td><td class="price-col">&#8377;80</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Kunafa</td><td class="price-col">Ask</td></tr>
+                                <tr class="menu-item-row"><td class="item-name">Donut</td><td class="price-col">&#8377;60</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Toggle Button to View Original Printed Menu Cards -->
+                <div class="text-center mt-5">
+                    <button type="button" id="togglePrintedMenuBtn" class="btn btn-cafe-navy me-2 mb-2">View Original Printed Menu Cards</button>
+                    <a href="contact.html" class="btn btn-cafe-primary mb-2">Enquire About Bulk Orders</a>
+                </div>
+
+                <div id="printedMenuSection" class="row g-4 mt-3 hidden-item">
+                    <div class="col-md-6">
+                        <h3 class="h6 text-center mb-2">Vegetarian Menu Card</h3>
+                        <img src="images/menu-veg.jpg" alt="Chef Siva's Cafe Printed Veg Menu Card" class="cafe-photo">
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h6 text-center mb-2">Non-Veg, Beverages &amp; Dessert Menu Card</h3>
+                        <img src="images/menu-nonveg.jpg" alt="Chef Siva's Cafe Printed Non-Veg Menu Card" class="cafe-photo">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="cafe-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5>Chef SIVA'S CAFE</h5>
+                    <p class="small">Fresh vegetarian and non-vegetarian cafe dishes, juices, shakes, and desserts in New Perungalathur, Chennai.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li class="mb-1"><a href="index.html">Home</a></li>
+                        <li class="mb-1"><a href="about.html">About Us</a></li>
+                        <li class="mb-1"><a href="menu.html">Menu &amp; Prices</a></li>
+                        <li class="mb-1"><a href="contact.html">Contact &amp; Enquiry</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p class="small mb-1">39/11, Kalaignar Nedunchalai, Srinivasa Nagar, New Perungalathur, Chennai 600063</p>
+                    <p class="small mb-1">Phone: <a href="tel:+919514498895">+91 95144 98895</a></p>
+                    <p class="small mb-0">Hours: 8:00 AM &ndash; 11:00 PM (All Days)</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Chef Siva's Cafe, New Perungalathur, Chennai. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
